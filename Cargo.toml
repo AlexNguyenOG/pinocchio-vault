@@ -1,0 +1,18 @@
+[package]
+name = "pinocchio-vault"
+version = "0.1.0"
+description = "Simple SOL vault built with Pinocchio"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+pinocchio = "0.8"
+pinocchio-system = "0.2"
+pinocchio-log = "0.4"
+
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
