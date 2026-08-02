@@ -2,7 +2,8 @@
 
 use pinocchio::{
     account_info::AccountInfo,
-    entrypoint,
+    default_allocator,
+    program_entrypoint,
     program_error::ProgramError,
     pubkey::Pubkey,
     ProgramResult,
@@ -20,7 +21,14 @@ pub mod discriminator {
     pub const CLOSE: u8 = 3;
 }
 
-entrypoint!(process_instruction);
+program_entrypoint!(process_instruction);
+default_allocator!();
+
+#[cfg(target_os = "solana")]
+#[panic_handler]
+fn panic(_info: &core::panic::PanicInfo) -> ! {
+    loop {}
+}
 
 fn process_instruction(
     program_id: &Pubkey,
